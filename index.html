@@ -36,7 +36,8 @@ li{margin:4px 0}
 <p><span class="tag" id="what"></span></p>
 <p id="who"></p>
 <p class="warn" id="tokenwarn" hidden>ההזמנה כוללת גם מפתח גישה לריפו. אל תעבירו אותה הלאה.</p>
-<a class="btn primary" id="open" href="#">פתיחה באפליקציה</a>
+<a class="btn primary" id="web" href="#">פתיחה באתר (בדפדפן)</a>
+<a class="btn" id="open" href="#" hidden>פתיחה באפליקציה (אנדרואיד)</a>
 <button class="btn" id="copy" type="button">העתקת הקוד</button>
 <details style="margin-top:12px"><summary class="small">אם הכפתור לא פותח את האפליקציה</summary>
 <ol class="small">
@@ -54,8 +55,8 @@ li{margin:4px 0}
 </section>
 
 <section class="card" id="app" hidden>
-<p><b>עוד אין לכם את האפליקציה?</b></p>
-<p class="small">מי שהזמין אתכם יכול לשלוח לכם את קובץ ההתקנה (APK) להתקנה בטלפון.</p>
+<p><b>עוד אין לכם את האפליקציה באנדרואיד?</b></p>
+<p class="small">מורידים את קובץ ההתקנה (APK) ומתקינים אותו. הוא ריק ולא כולל שום נתונים. אחרי ההתקנה חוזרים לקישור ההזמנה ולוחצים "פתיחה באפליקציה". באייפון ובמחשב משתמשים באתר.</p>
 <a class="btn" id="apk" href="#" hidden>הורדת האפליקציה</a>
 </section>
 
@@ -64,11 +65,12 @@ li{margin:4px 0}
 <script>
 (function(){
 // Where the app can be downloaded from, if there is a public link (leave empty: the button is hidden).
-var APK_URL='';
+var APK_URL='finance-tracker.apk';
 var $=function(id){return document.getElementById(id);};
 var m=/financetracker:([A-Za-z0-9_-]{8,})/.exec(decodeURIComponent(location.hash.replace(/^#/,'')));
+var android=/Android/i.test(navigator.userAgent||'');
 if(APK_URL){$('apk').href=APK_URL;$('apk').hidden=false;}
-$('app').hidden=!APK_URL;
+$('app').hidden=!(APK_URL&&android);
 if(!m){$('bad').hidden=false;return;}
 var code='financetracker:'+m[1],info=null;
 try{
@@ -83,6 +85,9 @@ $('what').textContent=info.k?'הצטרפות לספר משותף':'ספר חדש
 $('who').textContent=info.k?'מי שהזמין אתכם מצרף אתכם לאותו ספר, כך שכולכם רואים את אותן תנועות ומסתנכרנים ביניכם.':'ייפתח לכם ספר משלכם, באותו מקום שבו נשמרים הנתונים של מי שהזמין אתכם.';
 $('tokenwarn').hidden=!info.t;
 $('open').href='financetracker://join?code='+m[1];
+$('open').hidden=!android;
+$('web').href='app/#'+code;
+if(android){$('web').className='btn';$('open').className='btn primary';}
 $('code').value=code;
 $('copy').addEventListener('click',function(){
 var done=function(){$('copy').textContent='הקוד הועתק';setTimeout(function(){$('copy').textContent='העתקת הקוד';},2500);};
