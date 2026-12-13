@@ -278,6 +278,12 @@
     // an invitation link opened the app (appUrlOpen: the app was running; getLaunchUrl: it was started by the link): it fills the invitation field, nothing more
     if (capApp && capApp.addListener) capApp.addListener('appUrlOpen', (d) => { if (d && d.url) App.onInviteText(d.url); });
     if (capApp && capApp.getLaunchUrl) Promise.resolve(capApp.getLaunchUrl()).then((r) => { if (r && r.url) setTimeout(() => App.onInviteText(r.url), 0); }).catch(() => {});
+    // the web version: the invitation page opens the app with the code after the # (`app/#financetracker:...`); it fills the field like a link does, and the address is cleaned (the code can hold a token)
+    if (/financetracker:[A-Za-z0-9_-]{8,}/.test(decodeURIComponent(location.hash || ''))) {
+      const fromHash = decodeURIComponent(location.hash);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the code stays in the address, which only matters on this device */ }
+      setTimeout(() => App.onInviteText(fromHash), 0);
+    }
     // the app's own version (versionName 1.0.<build>), for the credit line
     if (capApp && capApp.getInfo) Promise.resolve(capApp.getInfo()).then((i) => { if (i && i.version) { A.appVersion = i.version; const el = document.getElementById('credit'); if (el) el.textContent = window.Views.creditText(); } }).catch(() => {});
     F.setOptions({ countNoise: !!window.UI.pref('countNoise') });
