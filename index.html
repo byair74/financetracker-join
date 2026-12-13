@@ -35,7 +35,6 @@ li{margin:4px 0}
 <section class="card" id="ok" hidden>
 <p><span class="tag" id="what"></span></p>
 <p id="who"></p>
-<p class="warn" id="tokenwarn" hidden>ההזמנה כוללת גם מפתח גישה לריפו. אל תעבירו אותה הלאה.</p>
 <a class="btn primary" id="web" href="#">פתיחה באתר (בדפדפן)</a>
 <a class="btn" id="open" href="#" hidden>פתיחה באפליקציה (אנדרואיד)</a>
 <button class="btn" id="copy" type="button">העתקת הקוד</button>
@@ -83,7 +82,6 @@ $('ok').hidden=false;
 // Only textContent and a link made of characters the code is made of: nothing from the code is ever put in as HTML.
 $('what').textContent=info.k?'הצטרפות לספר משותף':'ספר חדש משלכם';
 $('who').textContent=info.k?'מי שהזמין אתכם מצרף אתכם לאותו ספר, כך שכולכם רואים את אותן תנועות ומסתנכרנים ביניכם.':'ייפתח לכם ספר משלכם, באותו מקום שבו נשמרים הנתונים של מי שהזמין אתכם.';
-$('tokenwarn').hidden=!info.t;
 $('open').href='financetracker://join?code='+m[1];
 $('open').hidden=!android;
 $('web').href='app/#'+code;
