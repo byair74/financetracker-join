@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>הכנסות והוצאות</title>
+<meta name="theme-color" content="#0F766E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="הכנסות והוצאות">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('finance.theme.v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="appbar">
+    <div class="titles"><h1 id="title">הכנסות והוצאות</h1><p id="subtitle"></p></div>
+    <button type="button" class="iconbtn" id="theme-btn" aria-label="מצב תצוגה"></button>
+  </header>
+  <button type="button" id="statusline" class="statusline" hidden></button>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<button type="button" class="fab" id="fab" aria-label="הוספת תנועה"></button>
+<nav class="tabbar" id="tabbar" aria-label="ניווט ראשי"></nav>
+<div id="toast" role="status"></div>
+<div id="overlay"></div>
+
+<script src="log.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/xlsx.mini.min.js"></script>
+<script src="logic.js"></script>
+<script src="insights.js"></script>
+<script src="aitools.js"></script>
+<script src="aiclient.js"></script>
+<script src="importer.js"></script>
+<script src="seed.js" onerror="window.SEED=window.SEED||null"></script>
+<script src="store.js"></script>
+<script src="invite.js"></script>
+<script src="sync.js"></script>
+<script src="ui.js"></script>
+<script src="features.js"></script>
+<script src="charts.js"></script>
+<script src="view-home.js"></script>
+<script src="view-detail.js"></script>
+<script src="view-insights.js"></script>
+<script src="view-tx.js"></script>
+<script src="view-recurring.js"></script>
+<script src="view-reports.js"></script>
+<script src="view-more.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
